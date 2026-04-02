@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Web安全扫描报告</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #333; }
+        .summary { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .site { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; }
+        .high   { color: #fff; background: #e74c3c; padding: 4px 10px; border-radius: 4px; }
+        .medium { color: #fff; background: #e67e22; padding: 4px 10px; border-radius: 4px; }
+        .low    { color: #fff; background: #27ae60; padding: 4px 10px; border-radius: 4px; }
+        .unknown{ color: #fff; background: #95a5a6; padding: 4px 10px; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #34495e; color: #fff; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .missing { color: #e74c3c; }
+        .ok { color: #27ae60; }
+    </style>
+</head>
+<body>
+    <h1>Web安全巡检报告</h1>
+
+    <!-- 顶部汇总信息 -->
+    <div class="summary">
+        <p>扫描时间：{{ scan_time }}</p>
+        <p>扫描总数：{{ total }} 个网站</p>
+        <p>高风险：{{ high_count }} 个 &nbsp; 中风险：{{ medium_count }} 个 &nbsp; 低风险：{{ low_count }} 个</p>
+    </div>
+
+    <!-- 每个网站的详细结果 -->
+    {% for site in sites %}
+    <div class="site">
+        <h2>{{ site.url }}</h2>
+        <table>
+            <tr>
+                <th>检测项目</th>
+                <th>结果</th>
+            </tr>
+            <tr>
+                <td>状态码</td>
+                <td>{{ site.status }}</td>
+            </tr>
+            <tr>
+                <td>响应头风险</td>
+                <td>
+                    {% if site.header_risk == "高风险" %}
+                        <span class="high">高风险</span>
+                    {% elif site.header_risk == "中风险" %}
+                        <span class="medium">中风险</span>
+                    {% else %}
+                        <span class="low">{{ site.header_risk }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td>缺失安全头</td>
+                <td>
+                    {% if site.missing %}
+                        {% for h in site.missing %}
+                            <span class="missing">{{ h }}</span><br>
+                        {% endfor %}
+                    {% else %}
+                        <span class="ok">配置完整</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td>HTTPS支持</td>
+                <td>{{ "是" if site.https else "否" }}</td>
+            </tr>
+            <tr>
+                <td>证书剩余天数</td>
+                <td>{{ site.days_left if site.days_left is not none else "无法获取" }}</td>
+            </tr>
+            <tr>
+                <td>SSL风险</td>
+                <td>
+                    {% if site.ssl_risk == "高风险" %}
+                        <span class="high">高风险</span>
+                    {% elif site.ssl_risk == "中风险" %}
+                        <span class="medium">中风险</span>
+                    {% elif site.ssl_risk == "低风险" %}
+                        <span class="low">低风险</span>
+                    {% else %}
+                        <span class="unknown">未知</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>

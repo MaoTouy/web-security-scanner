@@ -1,0 +1,25 @@
+URL: https://www.baidu.com
+状态码: 200
+响应头风险: 高风险
+缺失安全头: X-Frame-Options, Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options
+SSL剩余天数: 129
+SSL风险: 低风险
+============================================================
+URL: https://www.github.com
+状态码: 超时
+响应头风险: 未知
+SSL剩余天数: None
+SSL风险: 未知
+============================================================
+URL: https://www.google.com
+状态码: 超时
+响应头风险: 未知
+SSL剩余天数: None
+SSL风险: 未知
+============================================================
+URL: https://www.thisisafakeurl99999.com
+状态码: 无法连接
+响应头风险: 未知
+SSL剩余天数: None
+SSL风险: 未知
+============================================================
